@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Opener</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    color: #222;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding: 1rem;
+  }
+  form { width: 100%; max-width: 640px; text-align: center; }
+  h1 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #777;
+    margin: 0 0 1rem;
+  }
+  input[type="text"] {
+    width: 100%;
+    font-size: 1.4rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    background: #fafafa;
+    color: #111;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  input[type="text"]::placeholder { color: #aaa; }
+  input[type="text"]:focus {
+    background: #fff;
+    border-color: #999;
+    box-shadow: 0 0 0 4px rgba(0,0,0,.05);
+  }
+  button {
+    margin-top: 1rem;
+    font-size: 1rem;
+    padding: .75rem 1.8rem;
+    border: 1px solid #222;
+    border-radius: 8px;
+    background: #222;
+    color: #fff;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  button:hover { background: #000; }
+  #blocked p { margin: 1.2rem 0 .6rem; font-size: .8rem; color: #999; }
+  #links a {
+    display: inline-block;
+    margin: .25rem;
+    padding: .4rem .9rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #222;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  #links a:hover { background: #f4f4f4; }
+  button:focus-visible { outline: 3px solid rgba(0,0,0,.2); outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <form id="f" autocomplete="off">
+    <h1>Order Opener</h1>
+    <input type="text" id="orders" placeholder="Enter order numbers separated by spaces..." aria-label="Order numbers" autofocus>
+    <button type="submit">Open Orders</button>
+    <div id="blocked" hidden>
+      <p>Your browser blocked some tabs. Click the popup icon in the address bar and choose "Always allow", or open the rest here:</p>
+      <div id="links"></div>
+    </div>
+  </form>
+
+  <script>
+    var BASE = 'https://www.nationalrr.com/edit_order.php?order=';
+    document.getElementById('f').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var list = document.getElementById('orders').value.trim().split(/[\s,]+/).filter(Boolean);
+      var box = document.getElementById('blocked');
+      var links = document.getElementById('links');
+      links.textContent = '';
+      box.hidden = true;
+      list.forEach(function (n) {
+        var url = BASE + encodeURIComponent(n);
+        var w = window.open(url, '_blank');
+        if (!w) {
+          var a = document.createElement('a');
+          a.href = url;
+          a.target = '_blank';
+          a.textContent = 'Order ' + n;
+          links.appendChild(a);
+          box.hidden = false;
+        }
+      });
+    });
+  </script>
+</body>
+</html>
